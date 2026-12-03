@@ -3034,10 +3034,10 @@ inquirer@14.2.5:
     mute-stream "^3.0.0"
     run-async "^4.0.6"
 
-ioredis@6.1.0:
-  version "6.1.0"
-  resolved "https://registry.yarnpkg.com/ioredis/-/ioredis-6.1.0.tgz#6bdd63b4aad001c1ba1a38acf2c1ec68b201b62d"
-  integrity sha512-0ooWUoxEiWEcCA0FFBsmCnYHnjiFgWPQwA144NxpQzLIVkW20JUjAoKtMg+7spFn+6OAI68XwpcLcGKW5xe4UA==
+ioredis@6.1.1:
+  version "6.1.1"
+  resolved "https://registry.yarnpkg.com/ioredis/-/ioredis-6.1.1.tgz#51031d821d8848dd49f2cdcd8cc4da5c1a064663"
+  integrity sha512-aLLXoW/hhTysX3B2DFhVRZSaJ2J58xWDh7Z96Eyvph8sYQI7TBTzQ2emR7dqdHO+2+JpfVJut5zaXHYFJQRhVQ==
   dependencies:
     "@ioredis/commands" "2.4.0"
     debug "4.4.3"
