@@ -1750,12 +1750,12 @@ bull@4.16.5:
     semver "^7.5.2"
     uuid "^8.3.0"
 
-bullmq@6.7.11:
-  version "6.7.11"
-  resolved "https://registry.yarnpkg.com/bullmq/-/bullmq-6.7.11.tgz#56e7b924cc4dc9ab21dea832d7296e4f5c46981b"
-  integrity sha512-gT4F1v8tfPMICPPNB+lUSjtQWQXkW+RzpgyH84ikI25TWGBg7r9siI0iTiP1BGEc3z8grL0TbF2I3KvyDyeQRg==
+bullmq@6.7.12:
+  version "6.7.12"
+  resolved "https://registry.yarnpkg.com/bullmq/-/bullmq-6.7.12.tgz#f7a9be2366740b7981314787ccd9808b6b2b6206"
+  integrity sha512-BX/l7E8qRIT1XEhi6rPBdK5o8Es1UsuDi3mFCJBOaPXg1YYmGg19gthPn1U0dI0D/NUv6npVxSk9kEosrFmM6A==
   dependencies:
-    cron-parser "5.10.6"
+    cron-parser "5.10.7"
     msgpackr "2.1.4"
     node-abort-controller "3.1.1"
     semver "7.8.6"
@@ -2157,10 +2157,10 @@ cosmiconfig@^9.0.1:
     js-yaml "^4.1.0"
     parse-json "^5.2.0"
 
-cron-parser@5.10.6:
-  version "5.10.6"
-  resolved "https://registry.yarnpkg.com/cron-parser/-/cron-parser-5.10.6.tgz#9ba951e608e5c547d7c7f550080dc2b4b8ca1da1"
-  integrity sha512-kpoxgQyveO1l29nw+FWdvmotyV7eOSzGHQpxiXOEZIDOjqO1iR6kfgJ0PVHTuV26uBemKq3ppzma7dHFAG7viw==
+cron-parser@5.10.7:
+  version "5.10.7"
+  resolved "https://registry.yarnpkg.com/cron-parser/-/cron-parser-5.10.7.tgz#e0260cc6dad40e3465329f2b21c09e8902e01781"
+  integrity sha512-ST6Y7vq40qyah/5sGTKpj2DpABiRL9khy8xC+amICUXbwAWXzzzWs11wxyV/hG+SVQHMLyUKRxBZpqElsJo8+Q==
   dependencies:
     luxon "^3.7.2"
 
