@@ -213,6 +213,7 @@ export class BullExplorer implements OnModuleDestroy {
     const backendFactory = options.backendFactory ?? queueOpts.backendFactory;
     const workerOpts = {
       ...getSharedWorkerOptions(queueOpts),
+      ...queueOpts.defaultWorkerOptions,
       ...options,
     };
     const worker = backendFactory

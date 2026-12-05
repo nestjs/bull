@@ -154,4 +154,108 @@ describe('Queue processors', () => {
       undefined,
     );
   });
+
+  it('should pass defaultWorkerOptions from queue options to every worker', async () => {
+    const callback = vi.fn() as BullQueueProcessorCallback;
+    const path = '/path/to/processor.js';
+
+    moduleRef = await Test.createTestingModule({
+      imports: [
+        BullModule.registerQueue({
+          name: queueName,
+          defaultWorkerOptions: { lockDuration: 60_000, drainDelay: 30 },
+          processors: [
+            callback,
+            path,
+            { callback, concurrency: 2 },
+            { path, concurrency: 2 },
+          ],
+        }),
+      ],
+    }).compile();
+
+    expect(workerCtorSpy).toHaveBeenCalledTimes(4);
+    for (const [, , opts] of workerCtorSpy.mock.calls) {
+      expect(opts).toEqual(
+        expect.objectContaining({ lockDuration: 60_000, drainDelay: 30 }),
+      );
+    }
+  });
+
+  it('should pass defaultWorkerOptions from forRoot and forRootAsync to every worker', async () => {
+    moduleRef = await Test.createTestingModule({
+      imports: [
+        BullModule.forRootAsync({
+          useFactory: () => ({
+            connection: {},
+            defaultWorkerOptions: { lockDuration: 60_000, drainDelay: 30 },
+          }),
+        }),
+        BullModule.registerQueue({
+          name: queueName,
+          processors: [vi.fn() as BullQueueProcessorCallback],
+        }),
+      ],
+    }).compile();
+
+    expect(workerCtorSpy).toHaveBeenCalledWith(
+      queueName,
+      expect.any(Function),
+      expect.objectContaining({ lockDuration: 60_000, drainDelay: 30 }),
+      undefined,
+    );
+  });
+
+  it('should let registerQueue defaultWorkerOptions replace forRoot defaultWorkerOptions', async () => {
+    moduleRef = await Test.createTestingModule({
+      imports: [
+        BullModule.forRoot({
+          connection: {},
+          defaultWorkerOptions: { lockDuration: 60_000, drainDelay: 30 },
+        }),
+        BullModule.registerQueue({
+          name: queueName,
+          defaultWorkerOptions: { drainDelay: 10 },
+          processors: [vi.fn() as BullQueueProcessorCallback],
+        }),
+      ],
+    }).compile();
+
+    expect(workerCtorSpy).toHaveBeenCalledTimes(1);
+    const [, , opts] = workerCtorSpy.mock.calls[0];
+    expect(opts.drainDelay).toBe(10);
+    expect(opts.lockDuration).toBeUndefined();
+  });
+
+  it('should let per-processor options override individual defaultWorkerOptions fields', async () => {
+    moduleRef = await Test.createTestingModule({
+      imports: [
+        BullModule.forRoot({
+          connection: {},
+          defaultWorkerOptions: { lockDuration: 60_000, drainDelay: 30 },
+        }),
+        BullModule.registerQueue({
+          name: queueName,
+          processors: [
+            {
+              callback: vi.fn() as BullQueueProcessorCallback,
+              concurrency: 10,
+              drainDelay: 5,
+            },
+          ],
+        }),
+      ],
+    }).compile();
+
+    expect(workerCtorSpy).toHaveBeenCalledWith(
+      queueName,
+      expect.any(Function),
+      expect.objectContaining({
+        lockDuration: 60_000,
+        drainDelay: 5,
+        concurrency: 10,
+      }),
+      undefined,
+    );
+  });
 });
