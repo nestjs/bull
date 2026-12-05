@@ -27,6 +27,11 @@ export interface BullRootModuleOptions extends Bull.QueueOptions {
    * Custom pluggable backend factory for BullMQ (e.g., PostgreSQL backend).
    */
   backendFactory?: BullMQBackendFactory;
+  /**
+   * Default options passed to every worker unless overridden by `registerQueue()`
+   * or per-processor options.
+   */
+  defaultWorkerOptions?: Omit<Bull.WorkerOptions, 'connection'>;
 }
 
 /**
@@ -59,7 +64,7 @@ export interface SharedBullAsyncConfiguration extends Pick<
    */
   useFactory?: (
     ...args: any[]
-  ) => Promise<Bull.QueueOptions> | Bull.QueueOptions;
+  ) => Promise<BullRootModuleOptions> | BullRootModuleOptions;
 
   /**
    * Optional list of providers to be injected into the context of the Factory function.
