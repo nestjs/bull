@@ -28,8 +28,9 @@ export interface BullRootModuleOptions extends Bull.QueueOptions {
    */
   backendFactory?: BullMQBackendFactory;
   /**
-   * Default options passed to every worker unless overridden by `registerQueue()`
-   * or per-processor options.
+   * Default options for every worker. A queue's own `defaultWorkerOptions`
+   * replace them as a whole, without merging keys, and options passed to
+   * `@Processor()` or a `processors` entry override them.
    */
   defaultWorkerOptions?: Omit<Bull.WorkerOptions, 'connection'>;
 }

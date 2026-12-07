@@ -53,7 +53,9 @@ export interface RegisterQueueOptions extends PartialThisParameter<
   backendFactory?: BullMQBackendFactory;
 
   /**
-   * Default options passed to every worker on this queue unless overridden per processor.
+   * Default options for every worker on this queue. They replace the
+   * `defaultWorkerOptions` of `forRoot()` as a whole, without merging keys.
+   * Options passed to `@Processor()` or a `processors` entry override them.
    */
   defaultWorkerOptions?: Omit<WorkerOptions, 'connection'>;
 }
