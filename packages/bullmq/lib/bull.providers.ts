@@ -36,12 +36,16 @@ function createQueueAndWorkers<TQueue = Queue, TWorker extends Worker = Worker>(
 
   let workerRefs: TWorker[] = [];
   if (options.processors) {
+    const baseWorkerOpts = {
+      ...getSharedWorkerOptions(options),
+      ...options.defaultWorkerOptions,
+    };
     workerRefs = options.processors.map((processor: BullQueueProcessor) => {
       if (isAdvancedProcessor(processor)) {
         const { callback, backendFactory, ...processorOptions } = processor;
         const targetBackendFactory = backendFactory ?? options.backendFactory;
         const workerOpts = {
-          ...getSharedWorkerOptions(options),
+          ...baseWorkerOpts,
           ...processorOptions,
         };
         return targetBackendFactory
@@ -56,14 +60,14 @@ function createQueueAndWorkers<TQueue = Queue, TWorker extends Worker = Worker>(
         const { path, backendFactory, ...processorOptions } = processor;
         const targetBackendFactory = backendFactory ?? options.backendFactory;
         const workerOpts = {
-          ...getSharedWorkerOptions(options),
+          ...baseWorkerOpts,
           ...processorOptions,
         };
         return targetBackendFactory
           ? new workerClass(queueName, path, workerOpts, targetBackendFactory)
           : new workerClass(queueName, path, workerOpts);
       } else if (isSeparateProcessor(processor)) {
-        const workerOpts = getSharedWorkerOptions(options);
+        const workerOpts = { ...baseWorkerOpts };
         return options.backendFactory
           ? new workerClass(
               queueName,
@@ -73,7 +77,7 @@ function createQueueAndWorkers<TQueue = Queue, TWorker extends Worker = Worker>(
             )
           : new workerClass(queueName, processor, workerOpts);
       } else if (isProcessorCallback(processor)) {
-        const workerOpts = getSharedWorkerOptions(options);
+        const workerOpts = { ...baseWorkerOpts };
         return options.backendFactory
           ? new workerClass(
               queueName,

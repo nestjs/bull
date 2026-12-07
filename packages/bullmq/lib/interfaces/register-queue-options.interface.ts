@@ -4,7 +4,7 @@ import {
   Provider,
   Type,
 } from '@nestjs/common';
-import { QueueOptions } from 'bullmq';
+import { QueueOptions, WorkerOptions } from 'bullmq';
 import { BullQueueProcessor, BullMQBackendFactory } from '../bull.types.js';
 import { PartialThisParameter } from '../utils/partial-this-parameter.type.js';
 
@@ -51,6 +51,13 @@ export interface RegisterQueueOptions extends PartialThisParameter<
    * Custom pluggable backend factory for BullMQ (e.g., PostgreSQL backend).
    */
   backendFactory?: BullMQBackendFactory;
+
+  /**
+   * Default options for every worker on this queue. They replace the
+   * `defaultWorkerOptions` of `forRoot()` as a whole, without merging keys.
+   * Options passed to `@Processor()` or a `processors` entry override them.
+   */
+  defaultWorkerOptions?: Omit<WorkerOptions, 'connection'>;
 }
 
 /**

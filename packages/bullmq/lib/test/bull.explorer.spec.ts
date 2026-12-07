@@ -205,6 +205,64 @@ describe('BullExplorer', () => {
       );
     });
 
+    it('should pass defaultWorkerOptions from queue options to the worker constructor', () => {
+      const instance = new FixtureProcessor();
+
+      bullExplorer.handleProcessor(
+        instance,
+        queueName,
+        {
+          ...queue.opts,
+          defaultWorkerOptions: { lockDuration: 60_000, drainDelay: 30 },
+        },
+        null as unknown as Module,
+        false,
+      );
+
+      expect(workerCtorSpy).toHaveBeenCalledWith(
+        queueName,
+        expect.any(Function),
+        expect.objectContaining({
+          connection: queue.opts.connection,
+          lockDuration: 60_000,
+          drainDelay: 30,
+        }),
+      );
+    });
+
+    it('should merge shared options, defaultWorkerOptions, and processor options in precedence order', () => {
+      const instance = new FixtureProcessor();
+
+      bullExplorer.handleProcessor(
+        instance,
+        queueName,
+        {
+          ...queue.opts,
+          skipVersionCheck: false,
+          defaultWorkerOptions: {
+            skipVersionCheck: true,
+            lockDuration: 60_000,
+            drainDelay: 30,
+          },
+        },
+        null as unknown as Module,
+        false,
+        { concurrency: 10, drainDelay: 5 },
+      );
+
+      expect(workerCtorSpy).toHaveBeenCalledWith(
+        queueName,
+        expect.any(Function),
+        expect.objectContaining({
+          connection: queue.opts.connection,
+          skipVersionCheck: true,
+          lockDuration: 60_000,
+          drainDelay: 5,
+          concurrency: 10,
+        }),
+      );
+    });
+
     it('should pass backendFactory to the worker constructor when provided in worker options', () => {
       const mockBackendFactory = vi.fn();
       const workerOptions = { backendFactory: mockBackendFactory };
@@ -498,6 +556,25 @@ describe('BullExplorer', () => {
         }),
         mockBackendFactory,
       );
+    });
+
+    it('should not pass defaultWorkerOptions to queue events constructor', async () => {
+      queueEventsSpy.mockClear();
+      const mockQueue = {
+        name: queueName,
+        opts: {
+          connection: { host: 'localhost', port: 6380 },
+          defaultWorkerOptions: { lockDuration: 60_000, drainDelay: 30 },
+        },
+      };
+
+      vi.spyOn(bullExplorer, 'getQueueOptions').mockReturnValue(mockQueue.opts);
+      bullExplorer.registerQueueEventListeners();
+
+      expect(queueEventsSpy).toHaveBeenCalledTimes(1);
+      const [, passedOpts] = queueEventsSpy.mock.calls[0];
+      expect(passedOpts.lockDuration).toBeUndefined();
+      expect(passedOpts.drainDelay).toBeUndefined();
     });
   });
 
