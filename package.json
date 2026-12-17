@@ -54,7 +54,7 @@
     "prettier": "3.10.3",
     "rimraf": "6.1.5",
     "sort-package-json": "4.1.0",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "4.1.12"
   }
 }
