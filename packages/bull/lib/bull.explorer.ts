@@ -54,8 +54,14 @@ export class BullExplorer implements OnModuleInit {
         ),
       );
 
+    // A factory provider can return another provider's instance: register each instance once.
+    const registered = new Set<object>();
     providers.forEach((wrapper: InstanceWrapper) => {
       const { instance, metatype } = wrapper;
+      if (registered.has(instance)) {
+        return;
+      }
+      registered.add(instance);
       const isRequestScoped = !wrapper.isDependencyTreeStatic();
       const { name: queueName } =
         this.metadataAccessor.getQueueComponentMetadata(

@@ -396,6 +396,40 @@ describe('BullExplorer', () => {
 
       await testingModule.close();
     });
+
+    it('should create a single worker when a factory provider returns the same processor', async () => {
+      workerCtorSpy.mockClear();
+      const onSpy = vi.fn();
+      const testingModule = await Test.createTestingModule({
+        imports: [DiscoveryModule],
+        providers: [
+          BullExplorer,
+          BullMetadataAccessor,
+          ProcessorDecoratorService,
+          AliasedProcessor,
+          {
+            provide: 'PROCESSOR_FACTORY',
+            useFactory: (processor: AliasedProcessor) => processor,
+            inject: [AliasedProcessor],
+          },
+        ],
+      }).compile();
+      const explorer = testingModule.get(BullExplorer);
+      vi.spyOn(explorer, 'getQueueOptions').mockReturnValue({
+        connection: { host: 'localhost', port: 6380 },
+      });
+      vi.spyOn(
+        BullExplorer.prototype as any,
+        'handleWorkerEvents',
+      ).mockImplementation(onSpy);
+
+      explorer.registerWorkers();
+
+      expect(workerCtorSpy).toHaveBeenCalledTimes(1);
+      expect(onSpy).toHaveBeenCalledTimes(1);
+
+      await testingModule.close();
+    });
   });
 
   describe('registerQueueEventListeners', () => {
@@ -438,6 +472,33 @@ describe('BullExplorer', () => {
           BullMetadataAccessor,
           EventsListener,
           { provide: 'LISTENER_ALIAS', useExisting: EventsListener },
+          ProcessorDecoratorService,
+        ],
+      }).compile();
+      const explorer = testingModule.get(BullExplorer);
+      vi.spyOn(explorer, 'getQueueOptions').mockReturnValue({
+        connection: { host: 'localhost', port: 6380 },
+      });
+
+      explorer.registerQueueEventListeners();
+
+      expect(queueEventsSpy).toHaveBeenCalledTimes(1);
+
+      await testingModule.close();
+    });
+    it('should instantiate queue events once when a factory provider returns the same listener', async () => {
+      queueEventsSpy.mockClear();
+      const testingModule = await Test.createTestingModule({
+        imports: [DiscoveryModule],
+        providers: [
+          BullExplorer,
+          BullMetadataAccessor,
+          EventsListener,
+          {
+            provide: 'LISTENER_FACTORY',
+            useFactory: (listener: EventsListener) => listener,
+            inject: [EventsListener],
+          },
           ProcessorDecoratorService,
         ],
       }).compile();
