@@ -51,7 +51,7 @@
     "@nestjs/testing": "12.7.2",
     "@types/node": "26.6.12",
     "@types/reflect-metadata": "0.1.0",
-    "bullmq": "6.7.15",
+    "bullmq": "6.7.16",
     "ioredis": "6.2.0",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2"
