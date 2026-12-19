@@ -2713,10 +2713,10 @@ get-stream@^9.0.1:
     "@sec-ant/readable-stream" "^0.4.1"
     is-stream "^4.0.1"
 
-git-hooks-list@^4.1.1:
-  version "4.1.1"
-  resolved "https://registry.yarnpkg.com/git-hooks-list/-/git-hooks-list-4.1.1.tgz#ae340b82a9312354c73b48007f33840bbd83d3c0"
-  integrity sha512-cmP497iLq54AZnv4YRAEMnEyQ1eIn4tGKbmswqwmFV4GBnAqE8NLtWxxdXa++AalfgL5EBH4IxTPyquEuGY/jA==
+git-hooks-list@^4.2.1:
+  version "4.3.1"
+  resolved "https://registry.yarnpkg.com/git-hooks-list/-/git-hooks-list-4.3.1.tgz#3309ca6cb8508d987c6eb3ef5455f3ebc73b29ed"
+  integrity sha512-9+CgrTEyS+PgFKgK11sdyvrL8af34WhAsA9xLQcrFoQAUlzMuNuIUjHlADxC9vxFgzmDeCRfUuUEYOaF/zKVeQ==
 
 git-up@^8.1.0:
   version "8.1.1"
@@ -4765,11 +4765,6 @@ semver@^7.6.3, semver@^7.7.2:
   resolved "https://registry.yarnpkg.com/semver/-/semver-7.7.4.tgz#28464e36060e991fa7a11d0279d2d3f3b57a7e8a"
   integrity sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==
 
-semver@^7.7.3:
-  version "7.7.3"
-  resolved "https://registry.yarnpkg.com/semver/-/semver-7.7.3.tgz#4b5f4143d007633a8dc671cd0a6ef9147b8bb946"
-  integrity sha512-SdsKMrI9TdgjdweUSR9MweHA4EJ8YxHn8DFaDisvhVlUOe4BF1tLD7GAj0lIqWVl+dPb/rExr0Btby5loQm20Q==
-
 send@^1.1.0:
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/send/-/send-1.1.0.tgz#4efe6ff3bb2139b0e5b2648d8b18d4dec48fc9c5"
@@ -4953,23 +4948,23 @@ socks@^2.8.3:
     ip-address "^10.0.1"
     smart-buffer "^4.2.0"
 
-sort-object-keys@^2.0.1:
-  version "2.0.1"
-  resolved "https://registry.yarnpkg.com/sort-object-keys/-/sort-object-keys-2.0.1.tgz#9eec95bb9276deb23649d5855b55bf489eca584b"
-  integrity sha512-R89fO+z3x7hiKPXX5P0qim+ge6Y60AjtlW+QQpRozrrNcR1lw9Pkpm5MLB56HoNvdcLHL4wbpq16OcvGpEDJIg==
+sort-object-keys@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sort-object-keys/-/sort-object-keys-2.1.0.tgz#af24fbb7b91fcca945399a04fa900a10f9506242"
+  integrity sha512-SOiEnthkJKPv2L6ec6HMwhUcN0/lppkeYuN1x63PbyPRrgSPIuBJCiYxYyvWRTtjMlOi14vQUCGUJqS6PLVm8g==
 
-sort-package-json@4.1.0:
-  version "4.1.0"
-  resolved "https://registry.yarnpkg.com/sort-package-json/-/sort-package-json-4.1.0.tgz#63ae5beb42d36b162a2d05f51b8c22cce95e40d3"
-  integrity sha512-CI7HgkV5rCE5dbYYJMuXkxgiSLc3uJczff9ic3kHuY5QRYKUbfsDSKN4DjTpvqejdJEkKLusQ64ykTte5ypr1A==
+sort-package-json@4.2.0:
+  version "4.2.0"
+  resolved "https://registry.yarnpkg.com/sort-package-json/-/sort-package-json-4.2.0.tgz#6f798bb94fbae1ad6ab1066868ba7c2d394cb5a8"
+  integrity sha512-1SJwCfsDY9KlwH05i7jdu7VYgQbJ/buX/XNFLGA4CaiSzVVojkRd8Kn2LC9XZDQrxgWsuqUpGvWDrArPeO88SQ==
   dependencies:
     detect-indent "^7.0.2"
     detect-newline "^4.0.1"
-    git-hooks-list "^4.1.1"
+    git-hooks-list "^4.2.1"
     is-plain-obj "^4.1.0"
-    semver "^7.7.3"
-    sort-object-keys "^2.0.1"
-    tinyglobby "^0.2.15"
+    semver "^7.8.5"
+    sort-object-keys "^2.1.0"
+    tinyglobby "^0.2.17"
 
 source-map-js@^1.2.2:
   version "1.2.2"
