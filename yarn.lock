@@ -1749,10 +1749,10 @@ bull@4.16.5:
     semver "^7.5.2"
     uuid "^8.3.0"
 
-bullmq@6.7.16:
-  version "6.7.16"
-  resolved "https://registry.yarnpkg.com/bullmq/-/bullmq-6.7.16.tgz#dd20a4dc07d6a6ade2cf5ab676eb48fc2cd052e1"
-  integrity sha512-No/4SifaI6rMsPj3WAt3chR+kAfAto7EHq5htyxqzXUpxPv4aLurCQA3igus0D/3hIvrzaey2GsuYZuT5Bg97A==
+bullmq@6.9.0:
+  version "6.9.0"
+  resolved "https://registry.yarnpkg.com/bullmq/-/bullmq-6.9.0.tgz#14b767b1d36b23bf6ace0390161a39e1d7d9833c"
+  integrity sha512-35XNWLoMXQkORu/LXpVGjHzs/TMkCNaDtYgg2rEguPQLgRLTEIYmZCZ7iih4Mrj1PQwHDrULER6MVrjnJRDOLg==
   dependencies:
     cron-parser "5.10.7"
     msgpackr "2.1.4"
