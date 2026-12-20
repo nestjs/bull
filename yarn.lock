@@ -3409,10 +3409,10 @@ lines-and-columns@^1.1.6:
   resolved "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.1.6.tgz"
   integrity sha1-HADHQ7QzzQpOgHWPe2SldEDZ/wA=
 
-lint-staged@17.7.0:
-  version "17.7.0"
-  resolved "https://registry.yarnpkg.com/lint-staged/-/lint-staged-17.7.0.tgz#45b7962c28887852e545d38098564e6d4529d853"
-  integrity sha512-Sd6NxkMgy7tSRicpCTSUWxnE6gIdAdaZvHGqo/AVlhkosx5YbN+TGAY5Vz8qMn/4KKTceXRQidrkYd6paMybRw==
+lint-staged@17.7.1:
+  version "17.7.1"
+  resolved "https://registry.yarnpkg.com/lint-staged/-/lint-staged-17.7.1.tgz#d3f34c3fe360545bd716c3cfca5fb63911bdf7c9"
+  integrity sha512-JdwpDBcnWeHQY1XLVQVErxcpt5ty2s0u4gAEQ36n8GuJIa32R6w9FDg6uRJlPHt9jPigKHpM/TQkpWqkTvxj5Q==
   dependencies:
     picomatch "^4.0.7"
     string-argv "^0.4.0"
