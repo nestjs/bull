@@ -578,10 +578,10 @@
   dependencies:
     "@tybys/wasm-util" "^0.10.3"
 
-"@nestjs/common@12.7.3":
-  version "12.7.3"
-  resolved "https://registry.yarnpkg.com/@nestjs/common/-/common-12.7.3.tgz#41d532fe995bb46c708abd6e5fc29559ee0ad4f6"
-  integrity sha512-tCrm80KNTHXK06E9pbxdv3kK92+7JINoNvhWZKuxlo4aNeEARnWJGe2YjOdqvq8Ucq0h3PtaxZJX8wc9544Oqw==
+"@nestjs/common@12.7.4":
+  version "12.7.4"
+  resolved "https://registry.yarnpkg.com/@nestjs/common/-/common-12.7.4.tgz#4583467198119df58ab167ced1cdd9b67517bc17"
+  integrity sha512-OFNqo1vixwomOt4TfQU2RPmBWsnduAQvokbe8iRc+FVQkY+GTdaM35aN10VqhkvdlM8TodLJdCCyCZ0Apa21/A==
   dependencies:
     uid "2.0.2"
     "@standard-schema/spec" "1.1.0"
@@ -590,10 +590,10 @@
     load-esm "1.0.3"
     tslib "2.9.1"
 
-"@nestjs/core@12.7.3":
-  version "12.7.3"
-  resolved "https://registry.yarnpkg.com/@nestjs/core/-/core-12.7.3.tgz#100445cda3f3a0d0562788ae4907d5d106551c5f"
-  integrity sha512-qIKieCf+WU9uGtAeTYZiHlhAxnlSnqwbXsxhRSeBRtG9pU6OIf8cQ3trJaUdmzs/vKvD+8NS/lEfZmj2CpEOQA==
+"@nestjs/core@12.7.4":
+  version "12.7.4"
+  resolved "https://registry.yarnpkg.com/@nestjs/core/-/core-12.7.4.tgz#5425f368b715566471a0007b20b5c27df24fc986"
+  integrity sha512-iHG4IdVzFXtiXJAYtDPaPWGhj0nlNUXnTLCgbzdkHEqW5TLu1GWcI9GPVo/pf7T+U90aay7MjTUo9ou4PzR+4g==
   dependencies:
     uid "2.0.2"
     "@standard-schema/spec" "1.1.0"
@@ -602,10 +602,10 @@
     path-to-regexp "8.4.2"
     tslib "2.9.1"
 
-"@nestjs/platform-express@12.7.3":
-  version "12.7.3"
-  resolved "https://registry.yarnpkg.com/@nestjs/platform-express/-/platform-express-12.7.3.tgz#29258d72a871c92eb2a9a2614c855fc898885de1"
-  integrity sha512-tXDUvgwtvevn+8Z4qgkVYw01YBHg7A22gnE5TtYY7cfL81WHk7EDGt4j2Jatb7i0rLVqrzcKD8Lw0f/yE8MhLA==
+"@nestjs/platform-express@12.7.4":
+  version "12.7.4"
+  resolved "https://registry.yarnpkg.com/@nestjs/platform-express/-/platform-express-12.7.4.tgz#a318f7c35772ebdeb8226d27306fd1481ad0028a"
+  integrity sha512-qbXdqUytiv+rXr8JlfnTNajRPxALhRPEneqKOLaMTd1X4ZgoukSekB2Ch0ansJqPszuNJHZCEiFghmf+O6fdJw==
   dependencies:
     cors "2.8.6"
     express "5.3.0"
@@ -613,10 +613,10 @@
     path-to-regexp "8.4.2"
     tslib "2.9.1"
 
-"@nestjs/testing@12.7.3":
-  version "12.7.3"
-  resolved "https://registry.yarnpkg.com/@nestjs/testing/-/testing-12.7.3.tgz#7b10e186ac82bdbaa2fa9e75727e4bd37e5b0bba"
-  integrity sha512-dZDRdWl8EkHjSr2weTRD6Q4Z/olT+wPFxoPHTb/IjAVgxCxnJroQVYVQQlgOqgLlbzS9ZhRLQgzR1fYJ739mtw==
+"@nestjs/testing@12.7.4":
+  version "12.7.4"
+  resolved "https://registry.yarnpkg.com/@nestjs/testing/-/testing-12.7.4.tgz#d75f20e01908aa7e1f9869170b9ad78ef708abbb"
+  integrity sha512-ArQIV99IWdI5i0rMbZQ95JxQx2u6ggzDc55k/AkT55f80/UtWxRIxO0a+fzy+TmhMPE+gZV+I9hy6nL/GeABaQ==
   dependencies:
     tslib "2.9.1"
 
