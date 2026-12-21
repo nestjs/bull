@@ -30,6 +30,10 @@
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/tests"
+  ],
   "scripts": {},
   "dependencies": {
     "tslib": "2.9.1"
