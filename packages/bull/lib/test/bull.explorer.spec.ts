@@ -164,5 +164,35 @@ describe('BullExplorer', () => {
 
       await testingModule.close();
     });
+
+    it('should register handlers once when a factory provider returns the same instance', async () => {
+      @Processor('factory-test')
+      class FactoryProcessor {
+        @Process()
+        handle() {}
+      }
+
+      const queue = { process: vi.fn(), on: vi.fn() };
+      const testingModule = await Test.createTestingModule({
+        imports: [DiscoveryModule],
+        providers: [
+          BullExplorer,
+          BullMetadataAccessor,
+          { provide: getQueueToken('factory-test'), useValue: queue },
+          FactoryProcessor,
+          {
+            provide: 'FACTORY',
+            useFactory: (processor: FactoryProcessor) => processor,
+            inject: [FactoryProcessor],
+          },
+        ],
+      }).compile();
+
+      testingModule.get(BullExplorer).explore();
+
+      expect(queue.process).toHaveBeenCalledTimes(1);
+
+      await testingModule.close();
+    });
   });
 });

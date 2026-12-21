@@ -91,8 +91,14 @@ export class BullExplorer implements OnModuleDestroy {
         ),
       );
 
+    // A factory provider can return another provider's instance: register each instance once.
+    const registered = new Set<object>();
     processors.forEach((wrapper: InstanceWrapper) => {
       const { instance, metatype } = wrapper;
+      if (registered.has(instance)) {
+        return;
+      }
+      registered.add(instance);
       const isRequestScoped = !wrapper.isDependencyTreeStatic();
       const { name: queueName, configKey } =
         this.metadataAccessor.getProcessorMetadata(
@@ -285,8 +291,14 @@ export class BullExplorer implements OnModuleDestroy {
         ),
       );
 
+    // A factory provider can return another provider's instance: register each instance once.
+    const registered = new Set<object>();
     eventListeners.forEach((wrapper: InstanceWrapper) => {
       const { instance, metatype } = wrapper;
+      if (registered.has(instance)) {
+        return;
+      }
+      registered.add(instance);
       if (!wrapper.isDependencyTreeStatic()) {
         this.logger.warn(
           `Warning! "${wrapper.name}" class is request-scoped and it is flagged as an event listener. Since event listeners cannot be registered on scoped providers, this handler will be ignored.`,
