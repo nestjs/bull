@@ -4958,10 +4958,10 @@ sort-object-keys@^2.1.0:
   resolved "https://registry.yarnpkg.com/sort-object-keys/-/sort-object-keys-2.1.0.tgz#af24fbb7b91fcca945399a04fa900a10f9506242"
   integrity sha512-SOiEnthkJKPv2L6ec6HMwhUcN0/lppkeYuN1x63PbyPRrgSPIuBJCiYxYyvWRTtjMlOi14vQUCGUJqS6PLVm8g==
 
-sort-package-json@4.2.0:
-  version "4.2.0"
-  resolved "https://registry.yarnpkg.com/sort-package-json/-/sort-package-json-4.2.0.tgz#6f798bb94fbae1ad6ab1066868ba7c2d394cb5a8"
-  integrity sha512-1SJwCfsDY9KlwH05i7jdu7VYgQbJ/buX/XNFLGA4CaiSzVVojkRd8Kn2LC9XZDQrxgWsuqUpGvWDrArPeO88SQ==
+sort-package-json@4.2.1:
+  version "4.2.1"
+  resolved "https://registry.yarnpkg.com/sort-package-json/-/sort-package-json-4.2.1.tgz#8918841abcae13076bae3cd67423fe12c7cc08ea"
+  integrity sha512-il0DH6g0xvAu2QRIWoYk4DZr1ymc7+KppGyMnozJjP2QaWrezUsT18+FlZCObytoSMzenBP9I19lQzOmITv1Hw==
   dependencies:
     detect-indent "^7.0.2"
     detect-newline "^4.0.1"
