@@ -1,6 +1,6 @@
 {
   "name": "@nestjs/bullmq",
-  "version": "12.0.2",
+  "version": "12.1.0",
   "description": "Queues for NestJS with BullMQ: background jobs in Redis, with processors as providers, flows, retries, delays and repeatable jobs.",
   "keywords": [
     "nestjs",
@@ -45,7 +45,7 @@
     "test:e2e:dev": "vitest --config vitest.config.e2e.mts"
   },
   "dependencies": {
-    "@nestjs/bull-shared": "^12.0.2",
+    "@nestjs/bull-shared": "^12.1.0",
     "tslib": "2.9.1"
   },
   "devDependencies": {
