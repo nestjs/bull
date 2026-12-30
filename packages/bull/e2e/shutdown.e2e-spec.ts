@@ -77,4 +77,38 @@ describe('Shutdown', () => {
     await check.obliterate({ force: true });
     await check.close();
   });
+
+  it('should not reconnect a queue that was closed before the app', async () => {
+    const queueName = 'shutdown_closed';
+
+    @Processor(queueName)
+    class ClosedProcessor {
+      @Process()
+      process() {}
+    }
+
+    @Module({
+      imports: [BullModule.registerQueue({ name: queueName, redis })],
+      providers: [ClosedProcessor],
+    })
+    class AppModule {}
+
+    const app = await NestFactory.createApplicationContext(AppModule, {
+      logger: false,
+    });
+    const queue = app.get<Queue>(getQueueToken(queueName));
+
+    // Wait until the queue listens for jobs, which takes a third connection.
+    const completed = new Promise((resolve) =>
+      queue.once('completed', resolve),
+    );
+    await queue.add({});
+    await completed;
+
+    await queue.close();
+    await app.close();
+
+    const { clients } = queue as unknown as { clients: { status: string }[] };
+    expect(clients.map(({ status }) => status)).toEqual(['end', 'end', 'end']);
+  });
 });

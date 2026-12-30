@@ -48,6 +48,10 @@ function buildQueue(options: BullModuleOptions): Queue {
   (queue as unknown as OnModuleDestroy).onModuleDestroy = async function (
     this: Queue,
   ) {
+    // Pausing a queue that is already closed would open its connection again
+    if ((this as Queue & { closing?: Promise<void> }).closing) {
+      return;
+    }
     await this.pause(true).catch(() => undefined);
   };
   (queue as unknown as OnApplicationShutdown).onApplicationShutdown = function (
