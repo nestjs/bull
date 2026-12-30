@@ -3,7 +3,12 @@ import {
   getQueueToken,
   IConditionalDepHolder,
 } from '@nestjs/bull-shared';
-import { flatten, OnApplicationShutdown, Provider } from '@nestjs/common';
+import {
+  flatten,
+  OnApplicationShutdown,
+  OnModuleDestroy,
+  Provider,
+} from '@nestjs/common';
 import Bull from 'bull';
 import { Queue } from 'bull';
 import { BullQueueProcessor } from './bull.types.js';
@@ -40,6 +45,11 @@ function buildQueue(options: BullModuleOptions): Queue {
       queue.process.call(queue, ...args);
     });
   }
+  (queue as unknown as OnModuleDestroy).onModuleDestroy = async function (
+    this: Queue,
+  ) {
+    await this.pause(true).catch(() => undefined);
+  };
   (queue as unknown as OnApplicationShutdown).onApplicationShutdown = function (
     this: Queue,
   ) {
